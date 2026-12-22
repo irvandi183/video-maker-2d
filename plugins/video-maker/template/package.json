@@ -1,0 +1,57 @@
+{
+  "name": "video-maker-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2D motion graphics with Remotion: explainers, promo stickers, overlays for CapCut, ElevenLabs narration.",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still",
+    "render:variants": "node --disable-warning=ExperimentalWarning scripts/render-variants.ts",
+    "stills": "node --disable-warning=ExperimentalWarning scripts/stills.ts",
+    "render:demo": "remotion render StyleDemo out/_tests/style-demo.mp4",
+    "render:overlay": "remotion render OverlayDemo out/_tests/overlay-demo.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png --props=./props/transparent.json",
+    "analyze": "node scripts/analyze-reference.mjs",
+    "compare": "node scripts/compare.mjs",
+    "tts": "node --disable-warning=ExperimentalWarning scripts/tts.ts",
+    "transcribe": "node --disable-warning=ExperimentalWarning scripts/transcribe.ts",
+    "vo:metrics": "node --disable-warning=ExperimentalWarning scripts/vo-metrics.ts",
+    "vo:tempo": "node --disable-warning=ExperimentalWarning scripts/vo-tempo.ts",
+    "audio:master": "node --disable-warning=ExperimentalWarning scripts/audio-master.ts",
+    "finish:mix": "node --disable-warning=ExperimentalWarning scripts/finish-mix.ts",
+    "captions:build": "node --disable-warning=ExperimentalWarning scripts/captions-build.ts",
+    "grade": "node --disable-warning=ExperimentalWarning scripts/color-grade.ts",
+    "footage:index": "node --disable-warning=ExperimentalWarning scripts/footage-index.ts",
+    "photos:sheet": "node --disable-warning=ExperimentalWarning scripts/photo-sheet.ts",
+    "edit:prep": "node --disable-warning=ExperimentalWarning scripts/edit-prep.ts",
+    "safezone": "node --disable-warning=ExperimentalWarning scripts/safe-zone-check.ts",
+    "qc": "node --disable-warning=ExperimentalWarning scripts/qc-video.ts",
+    "capcut:finalize": "node --disable-warning=ExperimentalWarning scripts/capcut-finalize.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/captions": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "@remotion/paths": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

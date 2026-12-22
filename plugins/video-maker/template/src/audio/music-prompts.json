@@ -1,0 +1,22 @@
+[
+  {
+    "id": "premium-piano",
+    "use": "Brand premium, produk eksklusif",
+    "prompt": "Elegant modern corporate background music, soft felt piano, warm pads, subtle strings, gentle light percussion, calm and premium, premium brand showcase, 80 BPM, no vocals, steady energy, smooth ending"
+  },
+  {
+    "id": "warm-acoustic",
+    "use": "Terdengar seperti tutorial memasak. Jangan dipakai; contoh klise untuk dihindari",
+    "prompt": "Warm uplifting acoustic background music, fingerpicked acoustic guitar, soft claps, light ukulele, gentle bass, homey and optimistic, family lifestyle, 100 BPM, no vocals, smooth ending"
+  },
+  {
+    "id": "upbeat-social",
+    "use": "Reels / TikTok promo energik",
+    "prompt": "Upbeat modern pop background track for social media ads, bright plucks, punchy but soft drums, light house groove, positive and catchy, 118 BPM, no vocals, clear space for voice-over, clean ending"
+  },
+  {
+    "id": "cinematic-reveal",
+    "use": "Launching produk, opening acara, reveal",
+    "prompt": "Inspiring cinematic background music, soft piano motif building with strings and warm synth pads, gentle swell to a hopeful peak, grand product reveal, 90 BPM, no vocals, resolved ending"
+  }
+]

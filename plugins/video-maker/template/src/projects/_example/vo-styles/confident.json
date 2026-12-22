@@ -1,0 +1,13 @@
+{
+  "style": "confident",
+  "voice": "GrxM8OEUWBzyFR2xP2Qd",
+  "voiceName": "Agus",
+  "stability": 0.3,
+  "lines": [
+    {"id": "s01-hook", "text": "[confident, crisp, curious] Cari tempat ngopi yang nyaman... dan tetap HEMAT?"},
+    {"id": "s02-lokasi", "text": "[steady, assured] Kedai ini hanya LIMA menit dari stasiun."},
+    {"id": "s03-produk", "text": "[clear, warm] Empat pilihan kopi. Tiga menu sarapan. Dan meja yang luas. [lower, sincere] Tempat kerja jadi santai... dan obrolan jadi panjang."},
+    {"id": "s04-harga", "text": "[building energy] Harganya... [emphatic, slower] mulai lima belas ribu rupiah!"},
+    {"id": "s05-cta", "text": "[upbeat, inviting] Pesan mejanya hari ini. Hubungi kami lewat WhatsApp!"}
+  ]
+}

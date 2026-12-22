@@ -1,0 +1,27 @@
+node_modules/
+out/
+coverage/
+.remotion/
+
+# Footage, references and analysis stay local (large, often third-party)
+input/
+references/media/
+analysis/
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Licensed fonts you add yourself
+public/fonts/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

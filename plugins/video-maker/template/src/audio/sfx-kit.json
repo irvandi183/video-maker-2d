@@ -1,0 +1,13 @@
+[
+  {"id": "whoosh-soft",   "text": "soft airy whoosh transition, clean, short, no music", "duration": 1.0},
+  {"id": "whoosh-fast",   "text": "fast swoosh pass-by transition, crisp, modern motion graphics", "duration": 0.8},
+  {"id": "pop-ui",        "text": "light bubbly pop, UI icon appearing, clean and soft", "duration": 0.5},
+  {"id": "click-tap",     "text": "subtle smartphone screen tap click, clean", "duration": 0.5},
+  {"id": "ding-price",    "text": "bright pleasant chime ding, price reveal, positive, short", "duration": 1.2},
+  {"id": "pin-drop",      "text": "soft map pin drop thud with tiny sparkle, clean UI sound", "duration": 0.7},
+  {"id": "text-type",     "text": "very soft keyboard typing ticks, quiet, short burst", "duration": 1.0},
+  {"id": "riser-short",   "text": "short soft rising swell building anticipation, cinematic but gentle", "duration": 1.5},
+  {"id": "logo-shimmer",  "text": "elegant soft shimmer sparkle for logo reveal, warm", "duration": 1.5},
+  {"id": "door-open",     "text": "wooden door opening gently, quiet interior", "duration": 1.5},
+  {"id": "ambience-home", "text": "calm morning ambience, distant birds, light breeze, no traffic", "duration": 10}
+]

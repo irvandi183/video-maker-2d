@@ -1,0 +1,15 @@
+{
+  "style": "energetic-natural",
+  "voice": "q8qwd1jY2jS3AWOBeq25",
+  "voiceName": "Pratama",
+  "model": "eleven_v4",
+  "stability": 0.5,
+  "similarity": 0.8,
+  "lines": [
+    {"id": "s01-hook", "text": "[casual, friendly] Lagi nyari tempat ngopi yang nyaman, tapi harganya tetep aman? Nah, coba mampir ke sini."},
+    {"id": "s02-lokasi", "text": "Kedainya cuma lima menit dari stasiun."},
+    {"id": "s03-produk", "text": "Kopinya ada empat pilihan, menu sarapannya tiga, terus mejanya luas buat kerja. [light laugh] Bisa betah lama, sih."},
+    {"id": "s04-harga", "text": "Harganya mulai lima belas ribuan aja."},
+    {"id": "s05-cta", "text": "Kalau penasaran, langsung aja pesan meja. Chat kami di WhatsApp, ya."}
+  ]
+}

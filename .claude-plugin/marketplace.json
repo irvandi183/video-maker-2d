@@ -1,0 +1,25 @@
+{
+  "name": "video-maker-kit",
+  "owner": {
+    "name": "video-maker contributors"
+  },
+  "metadata": {
+    "description": "Plugin video maker 2D: versi penuh untuk Claude Code (Remotion + ElevenLabs + CapCut) dan versi lite untuk Claude chat."
+  },
+  "plugins": [
+    {
+      "name": "video-maker",
+      "description": "Untuk Claude Code. Bikin video motion graphics 2D untuk Reels/TikTok/YouTube: style S1–S7 atau referensi sendiri, recap foto/klip, narasi ElevenLabs, safe zone, QC, CapCut.",
+      "version": "0.2.0",
+      "category": "productivity",
+      "source": "./plugins/video-maker"
+    },
+    {
+      "name": "video-maker-lite",
+      "description": "Untuk Claude chat: brief, style S1–S7 atau referensi sendiri, naskah VO, storyboard, dan preview animatic HTML. Tidak merender MP4.",
+      "version": "0.2.0",
+      "category": "productivity",
+      "source": "./plugins/video-maker-lite"
+    }
+  ]
+}

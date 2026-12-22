@@ -1,0 +1,15 @@
+{
+  "style": "confident-natural",
+  "voice": "GrxM8OEUWBzyFR2xP2Qd",
+  "voiceName": "Agus",
+  "model": "eleven_v4",
+  "stability": 0.5,
+  "similarity": 0.8,
+  "lines": [
+    {"id": "s01-hook", "text": "[natural, confident] Cari tempat ngopi yang nyaman, tapi harganya tetap ramah?"},
+    {"id": "s02-lokasi", "text": "Kedai ini cuma lima menit dari stasiun."},
+    {"id": "s03-produk", "text": "Ada empat pilihan kopi, tiga menu sarapan, dan meja yang cukup luas. Jadi, kerja sambil ngopi bisa, ngobrol santai juga tetap nyaman."},
+    {"id": "s04-harga", "text": "Harganya mulai dari lima belas ribu rupiah."},
+    {"id": "s05-cta", "text": "Kalau tertarik, pesan mejanya hari ini. Hubungi kami lewat WhatsApp."}
+  ]
+}

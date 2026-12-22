@@ -1,0 +1,13 @@
+{
+  "style": "warm",
+  "voice": "U3dExJoUNcmTY5H6GMuG",
+  "voiceName": "Maya",
+  "stability": 0.35,
+  "lines": [
+    {"id": "s01-hook", "text": "[soft, curious, gentle rising tone] Pernah membayangkan tempat ngopi yang nyaman... dan tetap HEMAT?"},
+    {"id": "s02-lokasi", "text": "[warm, bright] Kedai ini hanya lima menit dari stasiun."},
+    {"id": "s03-produk", "text": "[warm, inviting tone] Empat pilihan kopi, tiga menu sarapan, dan meja luas untuk bekerja. [happy sigh] Pagi yang tenang... sore yang hangat. [soft chuckle] Pasti betah."},
+    {"id": "s04-harga", "text": "[brighter, excited] Dan harganya mulai lima belas ribu rupiah!"},
+    {"id": "s05-cta", "text": "[friendly, warm] Yuk, pesan meja hari ini... hubungi kami lewat WhatsApp."}
+  ]
+}

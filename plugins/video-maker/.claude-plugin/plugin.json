@@ -1,0 +1,19 @@
+{
+  "name": "video-maker",
+  "version": "0.2.0",
+  "description": "Video maker motion graphics 2D (Remotion) untuk konten marketing: style S1–S7 atau referensi sendiri, recap foto/klip, narasi ElevenLabs, safe zone Reels/TikTok, QC otomatis, dan komposisi akhir di CapCut. Termasuk template project siap pakai.",
+  "keywords": [
+    "video",
+    "remotion",
+    "motion-graphics",
+    "reels",
+    "tiktok",
+    "capcut",
+    "elevenlabs",
+    "indonesia"
+  ],
+  "author": {
+    "name": "video-maker contributors"
+  },
+  "license": "MIT"
+}

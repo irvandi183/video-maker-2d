@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animatic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Animatic template for the video-maker-lite skill: fill BEATS, pick RATIO, keep the rest. */
+  :root {
+    --ink: #131729;
+    --paper: #f4f1ea;
+    --accent: #ffc21a;
+    --muted: #6b7088;
+    --font: 'Figtree', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 16px;
+    background: var(--paper); color: var(--ink); font-family: var(--font); padding: 24px;
+  }
+  .wrap { display: grid; grid-template-columns: auto minmax(220px, 340px); gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+  .stage {
+    position: relative; overflow: hidden; border-radius: 18px; background: #000;
+    box-shadow: 0 30px 60px rgba(19, 23, 41, 0.25), 0 4px 12px rgba(19, 23, 41, 0.12);
+  }
+  .canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .bg { position: absolute; inset: 0; transition: background 240ms ease; }
+  .note {
+    position: absolute; left: 60px; right: 60px; bottom: 40%; text-align: center;
+    color: rgba(255, 255, 255, 0.55); font: 500 34px/1.3 var(--font);
+  }
+  .headline {
+    position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+    font: 900 112px/1.02 var(--font); letter-spacing: -0.01em; text-wrap: balance;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  }
+  .headline em { font-style: normal; color: var(--accent); }
+  .caption {
+    position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+    font: 800 52px/1.15 var(--font); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  .safe { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .safe.on { display: block; }
+  .safe div { position: absolute; background: rgba(0, 0, 0, 0.55); }
+  .safe .btns { background: rgba(229, 64, 43, 0.55); }
+  .controls { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  button {
+    font: 800 15px var(--font); border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
+    background: var(--ink); color: #fff; transition: transform 120ms ease, background 120ms ease;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(1px); }
+  button.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  input[type=range] { flex: 1; accent-color: var(--ink); }
+  .time { font: 600 14px ui-monospace, monospace; min-width: 92px; text-align: right; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  li {
+    padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 14px; line-height: 1.35;
+    background: rgba(19, 23, 41, 0.05);
+  }
+  li.active { background: var(--ink); color: #fff; }
+  li b { display: block; font-size: 12px; color: var(--muted); }
+  li.active b { color: var(--accent); }
+  h1 { font-size: 18px; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage">
+      <div class="canvas" id="canvas">
+        <div class="bg" id="bg"></div>
+        <div class="note" id="note"></div>
+        <div class="headline" id="headline"></div>
+        <div class="caption" id="caption"></div>
+        <div class="safe" id="safe"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <button class="ghost" id="safeToggle">Safe zone</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Posisi">
+      <span class="time" id="time">0.0 / 0.0 s</span>
+    </div>
+  </div>
+  <div>
+    <h1 id="title"></h1>
+    <ol id="list"></ol>
+  </div>
+</div>
+<script>
+// ---- Fill these from the storyboard -------------------------------------------------------------
+const TITLE = 'Judul video - animatic v1';
+const RATIO = '9:16'; // '9:16' (1080x1920) or '16:9' (1920x1080)
+/** start/end in seconds; headline may wrap a key word in *stars* for the accent colour. */
+const BEATS = [
+  {start: 0, end: 3, bg: '#ffc21a', headline: 'Ngopi *hemat*?', caption: 'Mau ngopi enak tapi hemat?', note: 'Hook: stiker pop + zoom'},
+  {start: 3, end: 7, bg: '#0c6b3a', headline: '5 menit dari *stasiun*', caption: 'cuma lima menit dari stasiun', note: 'Peta: garis rute tergambar'},
+  {start: 7, end: 11, bg: '#131729', headline: 'Mulai *[HARGA]*', caption: 'harganya mulai [HARGA]', note: 'Harga: counter naik'},
+  {start: 11, end: 14, bg: '#ffc21a', headline: 'Komen *"INFO"*', caption: 'komen INFO buat menunya', note: 'CTA + coretan tangan'},
+];
+// -------------------------------------------------------------------------------------------------
+
+const SIZE = RATIO === '16:9' ? {w: 1920, h: 1080} : {w: 1080, h: 1920};
+const HEADLINE_Y = RATIO === '16:9' ? 300 : 520;
+const CAPTION_Y = RATIO === '16:9' ? 900 : 1350;
+const POP_MS = 420;
+/** Text box: 9:16 keeps text left of the Reels button column (x 60-945); 16:9 uses 60 px margins. */
+const TEXT_X = RATIO === '16:9' ? {left: 60, right: 60} : {left: 60, right: 1080 - 945};
+const total = Math.max(...BEATS.map((b) => b.end));
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'); const canvas = $('canvas');
+let t = 0; let playing = false; let last = 0; let current = -1;
+
+function fit() {
+  const maxH = Math.min(window.innerHeight - 140, 760);
+  const scale = RATIO === '16:9' ? Math.min(720 / SIZE.w, maxH / SIZE.h) : maxH / SIZE.h;
+  canvas.style.width = SIZE.w + 'px'; canvas.style.height = SIZE.h + 'px';
+  canvas.style.transform = `scale(${scale})`;
+  stage.style.width = SIZE.w * scale + 'px'; stage.style.height = SIZE.h * scale + 'px';
+}
+
+function buildSafeZone() {
+  if (RATIO !== '9:16') { $('safeToggle').hidden = true; return; }
+  const zones = [[0, 0, 1080, 220], [0, 1470, 1080, 450], [0, 220, 35, 1250], [1045, 220, 35, 1250]];
+  const html = zones.map(([x, y, w, h]) => `<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`);
+  html.push('<div class="btns" style="left:945px;top:1080px;width:100px;height:390px"></div>');
+  $('safe').innerHTML = html.join('');
+}
+
+const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const accent = (s) => escapeHtml(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+// Overshoot ease (back-out) for the sticker pop.
+const backOut = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+
+function render() {
+  const i = BEATS.findIndex((b) => t >= b.start && t < b.end);
+  const idx = i === -1 ? BEATS.length - 1 : i;
+  const beat = BEATS[idx];
+  if (idx !== current) {
+    current = idx;
+    $('bg').style.background = beat.bg;
+    $('headline').innerHTML = accent(beat.headline);
+    $('caption').textContent = beat.caption || '';
+    $('note').textContent = beat.note || '';
+    [...$('list').children].forEach((li, k) => li.classList.toggle('active', k === idx));
+  }
+  const local = Math.min(1, ((t - beat.start) * 1000) / POP_MS);
+  const s = 0.6 + 0.4 * backOut(Math.max(0, local));
+  const head = $('headline');
+  for (const el of [head, $('caption'), $('note')]) { el.style.left = TEXT_X.left + 'px'; el.style.right = TEXT_X.right + 'px'; }
+  head.style.top = HEADLINE_Y + 'px';
+  head.style.transform = `scale(${s}) rotate(${(1 - local) * -4}deg)`;
+  head.style.opacity = String(Math.min(1, local * 3));
+  $('caption').style.top = CAPTION_Y - 30 + 'px';
+  $('time').textContent = `${t.toFixed(1)} / ${total.toFixed(1)} s`;
+  $('scrub').value = String(Math.round((t / total) * 1000));
+}
+
+function tick(now) {
+  if (!playing) return;
+  t += (now - last) / 1000; last = now;
+  if (t >= total) { t = total; playing = false; $('play').textContent = 'Play'; }
+  render();
+  if (playing) requestAnimationFrame(tick);
+}
+
+$('play').onclick = () => {
+  playing = !playing;
+  $('play').textContent = playing ? 'Pause' : 'Play';
+  if (playing) { if (t >= total) t = 0; last = performance.now(); requestAnimationFrame(tick); }
+};
+$('safeToggle').onclick = () => $('safe').classList.toggle('on');
+$('scrub').oninput = (e) => { t = (Number(e.target.value) / 1000) * total; render(); };
+$('title').textContent = TITLE;
+$('list').innerHTML = BEATS.map((b, k) =>
+  `<li data-k="${k}"><b>${b.start.toFixed(1)}-${b.end.toFixed(1)} s</b>${escapeHtml(b.caption || b.headline)}</li>`).join('');
+$('list').onclick = (e) => {
+  const li = e.target.closest('li'); if (!li) return;
+  // Land just after the pop so the settled frame shows.
+  t = Math.min(total, BEATS[Number(li.dataset.k)].start + POP_MS / 1000 + 0.1); render();
+};
+window.addEventListener('resize', fit);
+fit(); buildSafeZone(); render();
+</script>
+</body>
+</html>

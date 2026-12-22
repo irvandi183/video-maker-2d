@@ -1,0 +1,317 @@
+{
+  "captions": [
+    {
+      "text": "Lagi",
+      "startMs": 0,
+      "endMs": 380,
+      "timestampMs": 190,
+      "confidence": 1
+    },
+    {
+      "text": " cari",
+      "startMs": 420,
+      "endMs": 800,
+      "timestampMs": 610,
+      "confidence": 1
+    },
+    {
+      "text": " tempat",
+      "startMs": 840,
+      "endMs": 1220,
+      "timestampMs": 1030,
+      "confidence": 1
+    },
+    {
+      "text": " ngopi",
+      "startMs": 1260,
+      "endMs": 1640,
+      "timestampMs": 1450,
+      "confidence": 1
+    },
+    {
+      "text": " yang",
+      "startMs": 1680,
+      "endMs": 2060,
+      "timestampMs": 1870,
+      "confidence": 1
+    },
+    {
+      "text": " nyaman,",
+      "startMs": 2100,
+      "endMs": 2480,
+      "timestampMs": 2290,
+      "confidence": 1
+    },
+    {
+      "text": " tapi",
+      "startMs": 2520,
+      "endMs": 2900,
+      "timestampMs": 2710,
+      "confidence": 1
+    },
+    {
+      "text": " tetap",
+      "startMs": 2940,
+      "endMs": 3320,
+      "timestampMs": 3130,
+      "confidence": 1
+    },
+    {
+      "text": " hemat?",
+      "startMs": 3360,
+      "endMs": 3740,
+      "timestampMs": 3550,
+      "confidence": 1
+    },
+    {
+      "text": " Kedai",
+      "startMs": 3780,
+      "endMs": 4160,
+      "timestampMs": 3970,
+      "confidence": 1
+    },
+    {
+      "text": " ini",
+      "startMs": 4200,
+      "endMs": 4580,
+      "timestampMs": 4390,
+      "confidence": 1
+    },
+    {
+      "text": " cuma",
+      "startMs": 4620,
+      "endMs": 5000,
+      "timestampMs": 4810,
+      "confidence": 1
+    },
+    {
+      "text": " LIMA",
+      "startMs": 5040,
+      "endMs": 5420,
+      "timestampMs": 5230,
+      "confidence": 1
+    },
+    {
+      "text": " menit",
+      "startMs": 5460,
+      "endMs": 5840,
+      "timestampMs": 5650,
+      "confidence": 1
+    },
+    {
+      "text": " dari",
+      "startMs": 5880,
+      "endMs": 6260,
+      "timestampMs": 6070,
+      "confidence": 1
+    },
+    {
+      "text": " stasiun.",
+      "startMs": 6300,
+      "endMs": 6680,
+      "timestampMs": 6490,
+      "confidence": 1
+    },
+    {
+      "text": " Empat",
+      "startMs": 6720,
+      "endMs": 7100,
+      "timestampMs": 6910,
+      "confidence": 1
+    },
+    {
+      "text": " pilihan",
+      "startMs": 7140,
+      "endMs": 7520,
+      "timestampMs": 7330,
+      "confidence": 1
+    },
+    {
+      "text": " kopi,",
+      "startMs": 7560,
+      "endMs": 7940,
+      "timestampMs": 7750,
+      "confidence": 1
+    },
+    {
+      "text": " tiga",
+      "startMs": 7980,
+      "endMs": 8360,
+      "timestampMs": 8170,
+      "confidence": 1
+    },
+    {
+      "text": " menu",
+      "startMs": 8400,
+      "endMs": 8780,
+      "timestampMs": 8590,
+      "confidence": 1
+    },
+    {
+      "text": " sarapan,",
+      "startMs": 8820,
+      "endMs": 9200,
+      "timestampMs": 9010,
+      "confidence": 1
+    },
+    {
+      "text": " dan",
+      "startMs": 9240,
+      "endMs": 9620,
+      "timestampMs": 9430,
+      "confidence": 1
+    },
+    {
+      "text": " meja",
+      "startMs": 9660,
+      "endMs": 10040,
+      "timestampMs": 9850,
+      "confidence": 1
+    },
+    {
+      "text": " luas",
+      "startMs": 10080,
+      "endMs": 10460,
+      "timestampMs": 10270,
+      "confidence": 1
+    },
+    {
+      "text": " buat",
+      "startMs": 10500,
+      "endMs": 10880,
+      "timestampMs": 10690,
+      "confidence": 1
+    },
+    {
+      "text": " kerja.",
+      "startMs": 10920,
+      "endMs": 11300,
+      "timestampMs": 11110,
+      "confidence": 1
+    },
+    {
+      "text": " Dijamin",
+      "startMs": 11340,
+      "endMs": 11720,
+      "timestampMs": 11530,
+      "confidence": 1
+    },
+    {
+      "text": " betah",
+      "startMs": 11760,
+      "endMs": 12140,
+      "timestampMs": 11950,
+      "confidence": 1
+    },
+    {
+      "text": " lama-lama.",
+      "startMs": 12180,
+      "endMs": 12560,
+      "timestampMs": 12370,
+      "confidence": 1
+    },
+    {
+      "text": " Harganya,",
+      "startMs": 12600,
+      "endMs": 12980,
+      "timestampMs": 12790,
+      "confidence": 1
+    },
+    {
+      "text": " mulai",
+      "startMs": 13020,
+      "endMs": 13400,
+      "timestampMs": 13210,
+      "confidence": 1
+    },
+    {
+      "text": " lima",
+      "startMs": 13440,
+      "endMs": 13820,
+      "timestampMs": 13630,
+      "confidence": 1
+    },
+    {
+      "text": " belas",
+      "startMs": 13860,
+      "endMs": 14240,
+      "timestampMs": 14050,
+      "confidence": 1
+    },
+    {
+      "text": " ribu",
+      "startMs": 14280,
+      "endMs": 14660,
+      "timestampMs": 14470,
+      "confidence": 1
+    },
+    {
+      "text": " rupiah!",
+      "startMs": 14700,
+      "endMs": 15080,
+      "timestampMs": 14890,
+      "confidence": 1
+    },
+    {
+      "text": " Yuk,",
+      "startMs": 15120,
+      "endMs": 15500,
+      "timestampMs": 15310,
+      "confidence": 1
+    },
+    {
+      "text": " mampir",
+      "startMs": 15540,
+      "endMs": 15920,
+      "timestampMs": 15730,
+      "confidence": 1
+    },
+    {
+      "text": " hari",
+      "startMs": 15960,
+      "endMs": 16340,
+      "timestampMs": 16150,
+      "confidence": 1
+    },
+    {
+      "text": " ini.",
+      "startMs": 16380,
+      "endMs": 16760,
+      "timestampMs": 16570,
+      "confidence": 1
+    },
+    {
+      "text": " Pesan",
+      "startMs": 16800,
+      "endMs": 17180,
+      "timestampMs": 16990,
+      "confidence": 1
+    },
+    {
+      "text": " meja",
+      "startMs": 17220,
+      "endMs": 17600,
+      "timestampMs": 17410,
+      "confidence": 1
+    },
+    {
+      "text": " lewat",
+      "startMs": 17640,
+      "endMs": 18020,
+      "timestampMs": 17830,
+      "confidence": 1
+    },
+    {
+      "text": " WhatsApp.",
+      "startMs": 18060,
+      "endMs": 18440,
+      "timestampMs": 18250,
+      "confidence": 1
+    }
+  ],
+  "format": "portrait",
+  "accent": "#F2B544",
+  "uppercase": true,
+  "background": "transparent",
+  "combineMs": 900
+}

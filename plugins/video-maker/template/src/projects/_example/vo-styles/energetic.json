@@ -1,0 +1,13 @@
+{
+  "style": "energetic",
+  "voice": "q8qwd1jY2jS3AWOBeq25",
+  "voiceName": "Pratama",
+  "stability": 0.3,
+  "lines": [
+    {"id": "s01-hook", "text": "[curious, bright, rising tone] Lagi cari tempat ngopi nyaman... tapi tetap HEMAT? [upbeat, energetic] Nah, ini dia!"},
+    {"id": "s02-lokasi", "text": "[confident, quick pace] Kedainya cuma LIMA menit dari stasiun."},
+    {"id": "s03-produk", "text": "[warm, playful] Empat pilihan kopi, tiga menu sarapan... plus meja luas buat kerja. [light laugh] Pasti betah!"},
+    {"id": "s04-harga", "text": "[building excitement] Dan harganya? [short pause] [excited, emphatic] Mulai lima belas RIBU aja!"},
+    {"id": "s05-cta", "text": "[friendly, upbeat] Yuk, pesan meja hari ini. Chat kami di WhatsApp sekarang!"}
+  ]
+}
