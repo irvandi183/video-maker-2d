@@ -87,6 +87,32 @@ plugin**. Bila sidebar masih menampilkan **Customize**: Skills → **+** → Cre
 Plugin penuh `video-maker` ada di marketplace yang sama, tapi skill-nya ditulis untuk project di komputer (Node.js,
 ffmpeg, Remotion). Untuk chat, pilih versi lite.
 
+### Tanpa menu Plugins: cukup tempel prompt
+
+Nyalakan code execution seperti langkah 1 di atas, tempel prompt ini di chat baru, lalu ganti bagian bawahnya:
+
+```text
+Pakai skill video-maker-lite dari GitHub untuk membuat video MP4.
+
+1. Di sandbox kamu (code execution), jalankan:
+   git clone --depth 1 https://github.com/irvandi183/video-maker-2d.git ~/video-maker-2d
+   Pakai git clone. Jangan unduh ZIP atau file raw, host itu biasanya diblokir.
+2. Baca sampai habis:
+   ~/video-maker-2d/plugins/video-maker-lite/skills/video-maker-lite/SKILL.md
+   Ikuti alurnya, termasuk file di folder references/ dan scripts/ saat dibutuhkan.
+3. Jangan menulis project Remotion dari nol. Pakai project yang dibawa skill itu.
+4. Kalau git clone atau npm install gagal, tunjukkan pesan errornya ke saya. Jangan diam-diam pakai cara lain.
+
+Video yang saya mau:
+- Topik: promo menu baru kedai kopi
+- Format: Reels 9:16, 15 detik
+- Style: tanyakan ke saya dulu
+- Hasil akhir: file MP4
+```
+
+Ini bukan instalasi permanen: skill hanya dipakai di chat itu. Supaya tidak menempel terus, buat **Project** di Claude dan
+taruh baris pertama serta poin 1–4 di instruksi Project; di setiap chat cukup tulis video yang dimau.
+
 ## Font & aset
 
 - Semua font di template adalah Google Fonts (OFL). Font berlisensi milik sendiri bisa dipasang di
