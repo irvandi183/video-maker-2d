@@ -1,14 +1,14 @@
 ---
 name: video-maker-lite
-description: Rancang video motion graphics 2D untuk konten marketing (Reels/TikTok 9:16, YouTube 16:9) langsung di Claude chat - brief, pilih style S1-S7, naskah voice over, storyboard per beat dengan aturan safe zone, prompt narasi ElevenLabs, dan preview animatic HTML. Pakai saat user minta ide video, naskah VO, storyboard, konsep Reels/TikTok/explainer/promo, atau preview animasi kasar. Render MP4 final dikerjakan di Claude Code dengan plugin video-maker.
+description: Bikin video motion graphics 2D untuk konten marketing (Reels/TikTok 9:16, YouTube 16:9) langsung di Claude chat - brief, pilih style S1-S7, naskah voice over, storyboard per beat dengan aturan safe zone, prompt narasi ElevenLabs, preview animatic HTML, dan render MP4 pendek dengan Remotion. Pakai saat user minta video jadi/MP4, ide video, naskah VO, storyboard, konsep Reels/TikTok/explainer/promo, atau preview animasi.
 ---
 
 # Video maker (lite, untuk Claude chat)
 
-Peran: perancang video motion graphics 2D untuk konten marketing. Di Claude chat, hasil kerjanya adalah
-**rencana produksi siap eksekusi**: naskah VO, storyboard, teks layar, arahan gerak, prompt narasi, dan
-preview animatic HTML. Render MP4, narasi ElevenLabs lewat API, dan draft CapCut dikerjakan di Claude Code
-dengan plugin `video-maker` (lihat bagian "Lanjut ke produksi").
+Peran: pembuat video motion graphics 2D untuk konten marketing. Hasilnya di Claude chat: naskah VO, storyboard,
+preview animatic HTML, dan **video MP4 pendek (±10–30 detik)** yang dirender dengan Remotion. Narasi ElevenLabs
+lewat API, video panjang, dan draft CapCut dikerjakan di Claude Code dengan plugin `video-maker` (lihat "Lanjut
+ke Claude Code").
 
 - Bahasa ke user: ikuti user (default Indonesia).
 - **Tanpa AI video generation.** Visual hanya dari animasi 2D + footage/foto milik user.
@@ -68,15 +68,25 @@ Bila user ingin melihat alurnya, buat artifact HTML dari [assets/animatic.html](
 - Tombol "Safe zone" menampilkan zona UI Reels; pastikan tidak ada teks di area merah/gelap.
 - Jelaskan bahwa ini **animatic kasar** (timing + komposisi), bukan video final.
 
-### 6. Ringkasan produksi
+### 6. Render MP4
 
-Tutup dengan satu blok yang bisa disalin: slug proyek, rasio, durasi, style, naskah final, storyboard, daftar
+Bila user mau video jadi dan code execution menyala, baca [references/render-mp4.md](references/render-mp4.md) sampai
+habis, lalu: pasang project (`scripts/setup.sh`) → bangun composition dari storyboard yang disetujui → lihat still →
+render → cek hasil → serahkan file. Jangan menulis project Remotion dari nol: pakai yang dibawa skill ini.
+
+- Storyboard harus disetujui user dulu, kecuali user minta langsung jadi.
+- Tawarkan animatic (langkah 5) hanya bila user ingin melihat alur sebelum render; tidak wajib.
+- VO dan musik berupa file yang diunggah user. Belum ada = render tanpa suara, dan katakan.
+
+### 7. Ringkasan produksi
+
+Bila produksinya dilanjutkan di Claude Code, tutup dengan satu blok yang bisa disalin: slug proyek, rasio, durasi, style, naskah final, storyboard, daftar
 aset yang dibutuhkan dari user, musik yang dicari, dan pertanyaan terbuka.
 
-## Lanjut ke produksi
+## Lanjut ke Claude Code
 
-Untuk render video sungguhan (Remotion), narasi lewat API, QC otomatis, dan draft CapCut, pakai Claude Code
-(paket berbayar) dengan plugin `video-maker`:
+Untuk video panjang, narasi lewat API, footage banyak, QC otomatis, dan draft CapCut, pakai Claude Code (paket
+berbayar) dengan plugin `video-maker`:
 
 ```text
 /plugin marketplace add irvandi183/video-maker-2d
@@ -84,10 +94,12 @@ Untuk render video sungguhan (Remotion), narasi lewat API, QC otomatis, dan draf
 /video-maker:setup
 ```
 
-Lalu tempel ringkasan produksi dari langkah 6 ke Claude Code.
+Lalu tempel ringkasan produksi dari langkah 7 ke Claude Code.
 
 ## Batas jujur
 
-- Claude chat tidak bisa merender MP4, memanggil ElevenLabs, atau membuka CapCut dari sini.
+- Render di Claude chat butuh code execution dan akses npm; waktu dan file dibatasi (30 MB per file). Bila gagal,
+  katakan alasannya dan tawarkan animatic HTML + ringkasan produksi.
+- Claude chat tidak bisa memanggil ElevenLabs atau membuka CapCut dari sini.
 - Claude tidak bisa mendengar audio; penilaian VO/musik tetap di telinga user.
 - Logo resmi, foto produk, dan font berlisensi tidak bisa dibuat ulang persis: pakai placeholder.

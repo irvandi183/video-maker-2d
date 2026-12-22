@@ -43,7 +43,7 @@ npm run capcut:finalize -- --project cc_<nama>    # hanya bila memakai CapCut MC
 - `src/components/`: primitive (`motion`, `scenery`, `props`, `text`, `cutout`, `promo`, `styles/s3-kinetic`,
   `styles/s7-cinematic`).
 - `src/templates/`: template promo, overlays (title, lower third, caption), recap (foto + klip multi-panel).
-- `src/projects/_example/`: contoh yang disalin: `recap/footage.ts`, `reference/theme.ts` (theme dari referensi user).
+- `src/projects/_example/`: contoh yang disalin: `reels/` (Reels S3 utuh, composition `ReelsExample`), `recap/footage.ts`, `reference/theme.ts` (theme dari referensi user).
 - `src/projects/<slug>/`: satu video (`config.ts`, `timeline.ts`, `scenes/`, composition, `narration.json`);
   daftarkan di `src/projects/index.tsx`.
 - `src/compositions/`: demo (`StyleDemo`, `KineticDemo`, `CinematicDemo`, `OverlayDemo`). Contoh layout recap: `RecapDemo`, `RecapDemoReels`.

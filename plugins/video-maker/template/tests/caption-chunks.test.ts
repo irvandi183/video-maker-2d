@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {chunkWords, currentWordIndex, fixWords, type CaptionWord} from '../src/lib/caption-chunks';
+import {chunkWords, currentWordIndex, fixWords, spreadWords, type CaptionWord} from '../src/lib/caption-chunks';
 
 const w = (word: string, from: number, to: number, group = 'a'): CaptionWord => ({word, from, to, group});
 
@@ -34,6 +34,22 @@ describe('currentWordIndex', () => {
     const [chunk] = chunkWords([w('satu', 0, 5), w('dua', 6, 10)]);
     expect(currentWordIndex(chunk, -1)).toBe(-1);
     expect(currentWordIndex(chunk, 7)).toBe(1);
+  });
+});
+
+describe('spreadWords', () => {
+  it('fills the window without gaps and gives longer words more time', () => {
+    const words = spreadWords('yuk mampir  sekarang', 10, 70, 's1');
+    expect(words.map((x) => x.word)).toEqual(['yuk', 'mampir', 'sekarang']);
+    expect(words[0].from).toBe(10);
+    expect(words[2].to).toBe(70);
+    expect(words[1].from).toBe(words[0].to);
+    expect(words[2].to - words[2].from).toBeGreaterThan(words[0].to - words[0].from);
+    expect(words.every((x) => x.group === 's1')).toBe(true);
+  });
+
+  it('returns nothing for an empty line', () => {
+    expect(spreadWords('  ', 0, 30)).toEqual([]);
   });
 });
 

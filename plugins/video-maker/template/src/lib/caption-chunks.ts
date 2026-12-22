@@ -60,6 +60,19 @@ export function chunkWords<W extends CaptionWord>(words: readonly W[], options: 
   });
 }
 
+/**
+ * Word timings for a line without measured ones (a voice file with no transcript): the words share `from`–`to` by
+ * length. Good enough for captions, not for cutting audio.
+ */
+export function spreadWords(text: string, from: number, to: number, group?: string): CaptionWord[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  // Short words still take time to say, hence the constant.
+  const weights = words.map((word) => word.length + 2);
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const edge = (i: number): number => from + Math.round((weights.slice(0, i).reduce((sum, weight) => sum + weight, 0) / total) * (to - from));
+  return words.map((word, i) => ({word, from: edge(i), to: edge(i + 1), group}));
+}
+
 /** Index of the word being spoken at `frame` inside a chunk (−1 before the first word). */
 export function currentWordIndex(chunk: CaptionChunk, frame: number): number {
   return chunk.words.reduce((idx, w, i) => (frame >= w.from ? i : idx), -1);

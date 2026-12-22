@@ -10,14 +10,14 @@
     {
       "name": "video-maker",
       "description": "Untuk Claude Code. Bikin video motion graphics 2D untuk Reels/TikTok/YouTube: style S1–S7 atau referensi sendiri, recap foto/klip, narasi ElevenLabs, safe zone, QC, CapCut.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "productivity",
       "source": "./plugins/video-maker"
     },
     {
       "name": "video-maker-lite",
-      "description": "Untuk Claude chat: brief, style S1–S7 atau referensi sendiri, naskah VO, storyboard, dan preview animatic HTML. Tidak merender MP4.",
-      "version": "0.2.0",
+      "description": "Untuk Claude chat: brief, style S1–S7 atau referensi sendiri, naskah VO, storyboard, preview animatic HTML, dan render MP4 pendek (±10–30 detik) dengan Remotion.",
+      "version": "0.3.0",
       "category": "productivity",
       "source": "./plugins/video-maker-lite"
     }

@@ -39,7 +39,7 @@ Daftarkan di `src/projects/index.tsx` (`<Folder name="<slug>">` + `<Composition>
 | Template promo / title / caption | `src/templates/promo/`, `src/templates/overlays/` (lihat `references/templates.md`) |
 | Fungsi murni | `sec`, `progress`, `stagger`, `readHoldFrames` (timing), `ease.*`, `typedText`, `countUp`, `safeZoneIssues` |
 
-Contoh hidup: composition `KineticDemo` (S3), `CinematicDemo` (S7), `StyleDemo` (flat). Perilaku baru yang
+Contoh hidup: `ReelsExample` (S3 utuh dengan caption, di `src/projects/_example/reels/`), `KineticDemo` (S3), `CinematicDemo` (S7), `StyleDemo` (flat). Perilaku baru yang
 reusable → `src/lib` (dengan test di `tests/`) atau `src/components`.
 
 ## 3. Pola scene

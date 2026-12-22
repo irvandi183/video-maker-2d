@@ -9,7 +9,7 @@ Ada dua versi:
 | Versi | Untuk | Hasil |
 |---|---|---|
 | **Plugin Claude Code** `video-maker` | Claude Code (Pro, Max, Team, atau API) | Video MP4 jadi: render Remotion, narasi, QC, draft CapCut |
-| **Plugin lite** `video-maker-lite` | Claude chat (claude.ai), termasuk paket gratis | Rencana produksi: brief, style, naskah VO, storyboard, preview animatic HTML |
+| **Plugin lite** `video-maker-lite` | Claude chat (claude.ai) | Brief, style, naskah VO, storyboard, preview animatic HTML, dan **MP4 pendek (±10–30 detik)** |
 
 Tanpa AI video generation: visual hanya dari animasi kode + footage/foto milik sendiri.
 
@@ -63,7 +63,7 @@ diganti milik sendiri.
 | `color-correct` | Koreksi warna footage (bila diminta) |
 | `capcut-edit` | Susun footage + overlay + audio di CapCut |
 
-Template project berisi theme untuk ketujuh style, composition contoh S1/S3/S7, 11 template promo (stiker,
+Template project berisi theme untuk ketujuh style, composition contoh S1/S3/S7, contoh Reels S3 utuh (`ReelsExample`), 11 template promo (stiker,
 label harga, pin lokasi, dll.) dan overlay sederhana (title, lower third, caption), layout recap foto + klip untuk 16:9 dan 9:16, theme awal untuk referensi sendiri, skrip QC/safe zone/audio master, dan test.
 
 ## 2. Plugin lite untuk Claude chat
@@ -74,10 +74,12 @@ Sekali saja, di claude.ai atau aplikasi Claude:
    *Create and edit files*).
 2. Buka **Plugins** di sidebar (claude.ai/customize/plugins) → **Add → Add marketplace**, isi `irvandi183/video-maker-2d`.
 3. Pilih **video-maker-lite** → **Add**.
-4. Mulai chat: "Bikin konsep Reels 30 detik untuk promo menu baru kedai kopi".
+4. Mulai chat: "Bikin Reels 15 detik untuk promo menu baru kedai kopi, jadikan MP4".
 
-Versi lite tidak bisa merender MP4, memanggil ElevenLabs, atau membuka CapCut. Hasilnya rencana produksi
-yang bisa ditempel ke Claude Code untuk dieksekusi.
+MP4 dirender dengan Remotion di sandbox Claude chat: project dan font dipasang dari npm, jadi jaringan ke npm harus
+diizinkan (paket Team/Enterprise diatur admin). Batasnya: video pendek, hasil maksimal 30 MB, VO dan musik berupa file yang
+diunggah sendiri. Versi lite tidak bisa memanggil ElevenLabs atau membuka CapCut; untuk itu rencana produksinya
+ditempel ke Claude Code.
 
 **Tanpa GitHub:** unduh [`dist/video-maker-lite.zip`](dist/video-maker-lite.zip), lalu **Plugins → Add → Upload
 plugin**. Bila sidebar masih menampilkan **Customize**: Skills → **+** → Create skill → Upload a skill.
@@ -88,8 +90,15 @@ ffmpeg, Remotion). Untuk chat, pilih versi lite.
 ## Font & aset
 
 - Semua font di template adalah Google Fonts (OFL). Font berlisensi milik sendiri bisa dipasang di
-  `src/theme/display-font.ts` dan disimpan di `public/fonts/` (di-ignore git).
+  `src/theme/display-font.ts` dan disimpan di `public/fonts/` (di-ignore git). Versi chat memakai font yang sama dari
+  paket npm `@fontsource`.
 - Tidak ada footage, foto, logo, musik, atau suara pihak lain di repo ini.
+
+## Mengubah repo ini
+
+Versi chat memakai sebagian `plugins/video-maker/template`. Setelah mengubah template atau skill lite, jalankan
+`python tools/build_lite.py` supaya `project.tar.gz` dan `dist/video-maker-lite.zip` ikut baru (`--check` untuk
+memeriksa).
 
 ## Lisensi
 

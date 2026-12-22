@@ -5,6 +5,8 @@ import {KineticDemo, KINETIC_DEMO, type KineticDemoProps} from './compositions/K
 import {OverlayDemo, OVERLAY_DEMO} from './compositions/OverlayDemo';
 import {StyleDemo, STYLE_DEMO} from './compositions/StyleDemo';
 import {ProjectCompositions} from './projects';
+import {DURATION, FPS, SIZE} from './projects/_example/reels/config';
+import {ReelsExample} from './projects/_example/reels/Reels';
 import {OverlayCompositions} from './templates/overlays';
 import {PromoCompositions} from './templates/promo';
 import {RecapCompositions} from './templates/recap';
@@ -41,6 +43,7 @@ export function RemotionRoot(): ReactElement {
         <Composition id="OverlayDemo" component={OverlayDemo} durationInFrames={OVERLAY_DEMO.durationInFrames} fps={OVERLAY_DEMO.fps} width={OVERLAY_DEMO.width} height={OVERLAY_DEMO.height} defaultProps={{background: 'transparent'}} />
         <Composition id="KineticDemo" component={KineticDemo} durationInFrames={KINETIC_DEMO.durationInFrames} fps={KINETIC_DEMO.fps} width={KINETIC_DEMO.width} height={KINETIC_DEMO.height} defaultProps={KINETIC_DEFAULTS} />
         <Composition id="CinematicDemo" component={CinematicDemo} durationInFrames={CINEMATIC_DEMO.durationInFrames} fps={CINEMATIC_DEMO.fps} width={CINEMATIC_DEMO.width} height={CINEMATIC_DEMO.height} defaultProps={CINEMATIC_DEFAULTS} />
+        <Composition id="ReelsExample" component={ReelsExample} durationInFrames={DURATION} fps={FPS} {...SIZE} defaultProps={{voFile: null, musicFile: null, musicVolume: 0.3}} />
       </Folder>
     </>
   );
