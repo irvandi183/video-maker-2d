@@ -3,7 +3,9 @@ import {
   REELS_BUTTONS,
   REELS_SAFE,
   TEXT_AREA,
+  TEXT_CENTER_X,
   guideFilter,
+  maxCenteredWidth,
   overlaps,
   safeZoneIssues,
   sampleTimes,
@@ -99,5 +101,16 @@ describe('sampleTimes', () => {
   it('returns nothing for an empty clip or zero samples', () => {
     expect(sampleTimes(0, 3)).toEqual([]);
     expect(sampleTimes(10, 0)).toEqual([]);
+  });
+});
+
+describe('centred text', () => {
+  it('is centred on the frame, not on the text area', () => {
+    expect(TEXT_CENTER_X).toBe(540);
+  });
+
+  it('may use the full safe width above the button column and less beside it', () => {
+    expect(maxCenteredWidth(272, 250)).toBe(1010);
+    expect(maxCenteredWidth(1340, 110)).toBe(810);
   });
 });

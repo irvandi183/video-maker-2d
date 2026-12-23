@@ -23,6 +23,12 @@ export const REELS_BUTTONS: Rect = {x: 945, y: 1080, width: 100, height: 390};
  */
 export const TEXT_AREA: Rect = {x: 60, y: 250, width: 885, height: 1200};
 
+/**
+ * Centred text sits on the middle of the frame, never on the middle of {@link TEXT_AREA} (x 502), which looks
+ * shifted to the left. The safe zone only limits how wide it may get.
+ */
+export const TEXT_CENTER_X = CANVAS_9X16.width / 2;
+
 export type SafeArea = 'reels' | 'text';
 export type SafeZoneIssue = 'top' | 'bottom' | 'left' | 'right' | 'buttons';
 
@@ -47,6 +53,13 @@ export function safeZoneIssues(rect: Rect, area: SafeArea = 'reels'): SafeZoneIs
   if (right(rect) > right(zone)) issues.push('right');
   if (area === 'reels' && overlaps(rect, REELS_BUTTONS)) issues.push('buttons');
   return issues;
+}
+
+/** Widest box centred on {@link TEXT_CENTER_X} that stays clear of the Reels UI between `y` and `y + height`. */
+export function maxCenteredWidth(y: number, height: number): number {
+  const besideButtons = y < bottom(REELS_BUTTONS) && y + height > REELS_BUTTONS.y;
+  const edge = besideButtons ? REELS_BUTTONS.x : right(REELS_SAFE);
+  return 2 * (edge - TEXT_CENTER_X);
 }
 
 /** Regions the Reels UI covers, for drawing a guide: the four bands outside the safe zone. */

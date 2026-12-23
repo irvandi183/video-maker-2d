@@ -11,7 +11,7 @@ File asli **hanya dibaca**. Skrip membuat salinan kerja di `public/footage/<slug
 
 Tanya yang belum diketahui: folder sumber, rasio, durasi, pakai narasi atau tidak, pakai teks/musik atau tidak,
 momen atau orang yang wajib ada dan yang **tidak boleh** muncul. Hanya pakai folder yang user tunjuk.
-Gaya teks/pembuka: kode S1–S7 atau referensi user (skill `reference-analysis`).
+Gaya teks/pembuka: kode S1–S8 atau referensi user (skill `reference-analysis`).
 
 ## 2. Lihat isinya, jangan menebak dari nama file
 

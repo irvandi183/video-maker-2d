@@ -2,7 +2,7 @@ import {loadFont as loadBody} from '@remotion/google-fonts/DMSans';
 import {loadFont as loadTitle} from '@remotion/google-fonts/Fraunces';
 
 /**
- * Starter theme for a video that follows the user's own reference (style code REF) instead of S1–S7.
+ * Starter theme for a video that follows the user's own reference (style code REF) instead of S1–S8.
  * Copy to src/theme/<slug>.ts and fill it from the analysis in docs/references/<slug>.md: sampled colours, the
  * closest Google fonts, and the timing measured frame by frame. Scenes read only this file, so a correction
  * from the user ("lebih hangat", "geraknya lebih cepat") is one edit. Keep the token names.

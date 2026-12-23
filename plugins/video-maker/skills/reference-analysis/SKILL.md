@@ -1,12 +1,12 @@
 ---
 name: reference-analysis
-description: Pakai referensi milik user sebagai gaya video (kode REF), bukan hanya S1–S7. Analisis video, gambar, poster, moodboard, atau panduan brand (palet, font, layout, gerak, ritme) lalu tulis spesifikasi dan theme khusus proyek. Pakai saat user mengirim referensi, bilang "kaya gini", "tiru gayanya", "pakai referensi saya", atau punya brand guideline sendiri.
+description: Pakai referensi milik user sebagai gaya video (kode REF), bukan hanya S1–S8. Analisis video, gambar, poster, moodboard, atau panduan brand (palet, font, layout, gerak, ritme) lalu tulis spesifikasi dan theme khusus proyek. Pakai saat user mengirim referensi, bilang "kaya gini", "tiru gayanya", "pakai referensi saya", atau punya brand guideline sendiri.
 ---
 
 # Referensi user (kode REF)
 
-Referensi user **setara** dengan style S1–S7. Jangan menggeser user ke S1–S7 hanya karena template sudah punya
-komponennya. S1–S7 boleh disebut sebagai jalan pintas teknis ("geraknya mirip S3, jadi komponennya bisa
+Referensi user **setara** dengan style S1–S8. Jangan menggeser user ke S1–S8 hanya karena template sudah punya
+komponennya. S1–S8 boleh disebut sebagai jalan pintas teknis ("geraknya mirip S3, jadi komponennya bisa
 dipakai"), bukan pengganti pilihan user.
 
 ## 1. Tanya apa yang diambil
@@ -16,12 +16,12 @@ Satu pertanyaan singkat, lewati bila sudah jelas dari pesan user:
 | Pilihan | Yang ditiru | Sisanya dari |
 |---|---|---|
 | **REF penuh** | Warna, font, layout, gerak, ritme | - |
-| **REF gerak** | Transisi, easing, ritme potong | Warna & font brand user atau S1–S7 |
-| **REF tampilan** | Warna, font, layout, tekstur | Gerak S1–S7 |
+| **REF gerak** | Transisi, easing, ritme potong | Warna & font brand user atau S1–S8 |
+| **REF tampilan** | Warna, font, layout, tekstur | Gerak S1–S8 |
 | **REF campur** | Mis. "warna dari poster A, gerak dari video B" | Catat tiap referensi untuk apa |
 
 - Gambar/poster tidak punya gerak: usulkan gerak yang cocok, jangan mengarang bahwa itu dari referensi.
-- Panduan brand (warna HEX, font, logo) menang atas warna dan font dari referensi maupun S1–S7.
+- Panduan brand (warna HEX, font, logo) menang atas warna dan font dari referensi maupun S1–S8.
 - Link (YouTube/Pinterest/TikTok/Instagram) yang belum diunduh: minta user mengunduh file-nya atau mengirim
   screenshot. Jangan mengunduh tanpa izin.
 
@@ -63,7 +63,7 @@ ffmpeg -v error -i k.png -vf "crop=3:3:<x-1>:<y-1>,scale=1:1:flags=area" -f rawv
 - Palet hex + peran tiap warna, font Google terdekat (sebut bahwa ini "terdekat", bukan font aslinya),
   tebal garis, radius, bayangan.
 - Gerak: lama masuk/keluar, jeda antar elemen, easing terdekat di `src/lib/easing.ts`, rata-rata detik per cut.
-- Aset yang tidak bisa dibuat via kode (foto, 3D) + rencana pengganti.
+- Aset yang tidak bisa dibuat via kode (foto, 3D rumit) + rencana pengganti.
 
 ## 5. Jadikan theme, lalu minta persetujuan
 
@@ -73,7 +73,7 @@ ffmpeg -v error -i k.png -vf "crop=3:3:<x-1>:<y-1>,scale=1:1:flags=area" -f rawv
    ke theme-nya sendiri: pakai hanya bila rasanya memang sama.
 3. **Render 2–3 still** (judul, isi, penutup) dan tunjukkan berdampingan dengan referensinya. Bangun video penuh
    setelah user setuju.
-4. User mau memakainya lagi di video lain: beri kode berikutnya (S8, S9, …), catat di `docs/STYLES.md` proyek
+4. User mau memakainya lagi di video lain: beri kode berikutnya (S9, S10, …), catat di `docs/STYLES.md` proyek
    (theme, font, gerak, contoh composition).
 
 ## 6. Yang tidak ikut disalin

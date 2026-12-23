@@ -1,7 +1,7 @@
 # Video Maker Kit
 
 Bikin video **motion graphics 2D** untuk konten marketing (Reels/TikTok 9:16, YouTube 16:9) bersama Claude:
-pilih style S1–S7 **atau pakai referensi sendiri**, naskah voice over, storyboard yang patuh safe zone, animasi Remotion, narasi ElevenLabs,
+pilih style S1–S8 **atau pakai referensi sendiri**, naskah voice over, storyboard yang patuh safe zone, animasi Remotion, narasi ElevenLabs,
 QC otomatis, sampai draft CapCut.
 
 Ada dua versi:
@@ -11,7 +11,7 @@ Ada dua versi:
 | **Plugin Claude Code** `video-maker` | Claude Code (Pro, Max, Team, atau API) | Video MP4 jadi: render Remotion, narasi, QC, draft CapCut |
 | **Plugin lite** `video-maker-lite` | Claude chat (claude.ai) | Brief, style, naskah VO, storyboard, preview animatic HTML, dan **MP4 pendek (±10–30 detik)** |
 
-Tanpa AI video generation: visual hanya dari animasi kode + footage/foto milik sendiri.
+Tanpa AI video generation: visual hanya dari animasi kode (2D, dan 3D lewat Blender) + footage/foto milik sendiri.
 
 ## 1. Plugin Claude Code
 
@@ -37,7 +37,13 @@ Punya referensi atau dokumentasi acara sendiri:
 /video-maker:recap-footage D:/foto-gathering jadi Reels 40 detik
 ```
 
-S1–S7 hanya titik awal. Yang ditiru dari referensi adalah gayanya; logo, karakter, foto, dan musik pihak lain
+Video miniatur 3D (style S8): atap terbuka, isinya masuk satu per satu mengikuti narasi, label menempel ke benda.
+
+```text
+/video-maker:explainer-3d kedai kopi 5 x 4 meter, tunjukkan isinya satu per satu
+```
+
+S1–S8 hanya titik awal. Yang ditiru dari referensi adalah gayanya; logo, karakter, foto, dan musik pihak lain
 diganti milik sendiri.
 
 ### Butuh
@@ -46,24 +52,26 @@ diganti milik sendiri.
 - Render pertama mengunduh Chrome Headless Shell (±100 MB, sekali).
 - **ElevenLabs API key milik sendiri** untuk narasi/SFX/musik/transkrip (isi sendiri di `.env`). Tanpa key,
   semua animasi tetap jalan.
+- Opsional: **Blender 4.2+** (gratis) untuk video miniatur 3D.
 - Opsional: CapCut desktop + CapCut MCP untuk draft otomatis (lihat skill `capcut-edit`).
 
 ### Isi plugin
 
 | Skill | Fungsi |
 |---|---|
-| `video-maker` | Aturan inti, katalog style S1–S7, safe zone, desain, audio, QC (dimuat otomatis) |
+| `video-maker` | Aturan inti, katalog style S1–S8, safe zone, desain, audio, QC (dimuat otomatis) |
 | `setup` | Siapkan project dari template |
 | `video-baru` | Brief → style → naskah → storyboard → rencana build |
 | `reference-analysis` | Pakai referensi sendiri (video, poster, moodboard, brand) sebagai gaya video |
 | `recap-footage` | Folder foto + klip acara jadi satu video recap multi-panel |
 | `motion-build` | Bangun/ubah animasi Remotion |
+| `explainer-3d` | Video miniatur 3D dengan Blender: bangunan, ruang, toko, stan |
 | `voiceover` | Narasi, SFX, musik ElevenLabs + sinkron |
 | `render-export` | Render MP4, overlay alpha, still |
 | `color-correct` | Koreksi warna footage (bila diminta) |
 | `capcut-edit` | Susun footage + overlay + audio di CapCut |
 
-Template project berisi theme untuk ketujuh style, composition contoh S1/S3/S7, contoh Reels S3 utuh (`ReelsExample`), 11 template promo (stiker,
+Template project berisi theme untuk kedelapan style, composition contoh S1/S3/S7, contoh Reels S3 utuh (`ReelsExample`), contoh 3D (scene Blender `coffee_shop` + `Explainer3dExample`), 11 template promo (stiker,
 label harga, pin lokasi, dll.) dan overlay sederhana (title, lower third, caption), layout recap foto + klip untuk 16:9 dan 9:16, theme awal untuk referensi sendiri, skrip QC/safe zone/audio master, dan test.
 
 ## 2. Plugin lite untuk Claude chat
@@ -78,7 +86,7 @@ Sekali saja, di claude.ai atau aplikasi Claude:
 
 MP4 dirender dengan Remotion di sandbox Claude chat: project dan font dipasang dari npm, jadi jaringan ke npm harus
 diizinkan (paket Team/Enterprise diatur admin). Batasnya: video pendek, hasil maksimal 30 MB, VO dan musik berupa file yang
-diunggah sendiri. Versi lite tidak bisa memanggil ElevenLabs atau membuka CapCut; untuk itu rencana produksinya
+diunggah sendiri. Versi lite tidak bisa memanggil ElevenLabs, membuka CapCut, atau membuat 3D dengan Blender; untuk itu rencana produksinya
 ditempel ke Claude Code.
 
 **Tanpa GitHub:** unduh [`dist/video-maker-lite.zip`](dist/video-maker-lite.zip), lalu **Plugins → Add → Upload

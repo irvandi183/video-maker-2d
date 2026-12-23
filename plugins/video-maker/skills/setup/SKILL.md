@@ -67,5 +67,6 @@ belum, tanpa menampilkan nilainya). Tawarkan langkah berikut: `/video-maker:vide
 ## Opsional (jelaskan, jangan pasang tanpa izin)
 
 - **CapCut MCP** untuk menulis draft CapCut otomatis: lihat skill `capcut-edit`.
+- **Blender 4.2+** untuk video miniatur 3D (style S8, skill `explainer-3d`): https://www.blender.org/download/.
 - **Font berlisensi** milik user: taruh file di `public/fonts/` (di-ignore git) dan muat di
   `src/theme/display-font.ts`.

@@ -3,7 +3,7 @@
  * Self-check a rendered 9:16 video before it goes to the user.
  *
  *   npm run qc -- --in out/<slug>/<file>.mp4 [--script <narration.json[#lineId]|script.txt>] [--stt]
- *                 [--comp <CompositionId> --props <props.json>] [--report analysis/<slug>/qc] [--min-dur 15] [--max-dur 45]
+ *                 [--comp <CompositionId> [--props <props.json>]] [--report analysis/<slug>/qc] [--min-dur 15] [--max-dur 45]
  *
  * Rules come from references/qc.md (video-maker skill) (ids Q01–Q37 in the report).
  * Video checks (ffmpeg): 1080×1920 / 30 fps / h264, duration (target 20–35 s), loudness −16 LUFS ±1.5,
@@ -195,10 +195,10 @@ function maskFrames(maskFile: string): MaskFrame[] {
   return frames;
 }
 
-async function compositionChecks(comp: string, propsPath: string, reportDir: string): Promise<CheckResult[]> {
+async function compositionChecks(comp: string, propsPath: string | undefined, reportDir: string): Promise<CheckResult[]> {
   const {withBundle} = await import('./lib/bundle.ts');
   const {renderMedia, selectComposition} = await import('@remotion/renderer');
-  const props = JSON.parse(readFileSync(propsPath, 'utf8')) as Record<string, unknown>;
+  const props = (propsPath ? JSON.parse(readFileSync(propsPath, 'utf8')) : {}) as Record<string, unknown>;
   return withBundle(async (serveUrl) => {
     const composition = await selectComposition({serveUrl, id: comp, inputProps: props});
     const qc = (composition.props as {qc?: CompositionQc | null}).qc;
@@ -239,7 +239,7 @@ function markdown(file: string, info: VideoInfo, groups: Record<string, CheckRes
 async function main(): Promise<void> {
   const input = flag('in');
   if (!input || !existsSync(input)) {
-    throw new Error('Usage: --in <video.mp4> [--script narration.json] [--stt] [--comp Id --props props.json] [--report dir]');
+    throw new Error('Usage: --in <video.mp4> [--script narration.json] [--stt] [--comp Id [--props props.json]] [--report dir]');
   }
   overrides = {
     ...(flag('min-dur') ? {minDuration: Number(flag('min-dur'))} : {}),
@@ -257,7 +257,7 @@ async function main(): Promise<void> {
   }
   const comp = flag('comp');
   const props = flag('props');
-  if (comp && props) {
+  if (comp) {
     groups.Komposisi = await compositionChecks(comp, props, reportDir);
   }
   const sheet = join(reportDir, `${name}.safezone.png`);

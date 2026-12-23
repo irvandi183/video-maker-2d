@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "totalFrames": 435,
+  "beats": {
+    "buka": 2.4,
+    "bar": 4.0,
+    "mesin": 5.9,
+    "meja": 7.9,
+    "lampu": 9.7,
+    "jadi": 11.4,
+    "end": 13.3
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "video-maker-lite",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Untuk Claude chat: bikin video motion graphics 2D (brief, style S1–S7 atau referensi sendiri, naskah VO, storyboard, preview animatic HTML, render MP4 pendek). Tanpa instalasi di komputer.",
   "keywords": ["video", "storyboard", "reels", "tiktok", "voice-over", "indonesia"],
   "author": {

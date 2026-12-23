@@ -8,9 +8,9 @@ Referensi ─────► Analisis ─► Animasi Remotion ─► Render (MP4
 
 ## A. Brief
 
-1. Format: **2D penuh**, **edit footage**, atau **hybrid** (footage + overlay 2D + narasi).
+1. Format: **2D penuh**, **miniatur 3D** (S8), **edit footage**, atau **hybrid** (footage + overlay 2D + narasi).
 2. Rasio & platform: 9:16 (Reels/TikTok), 16:9 (YouTube/trailer), 1:1.
-3. **Style S1–S7 atau REF** ([styles.md](styles.md)): usulkan + alasannya, sebut juga pilihan referensi milik
+3. **Style S1–S8 atau REF** ([styles.md](styles.md)): usulkan + alasannya, sebut juga pilihan referensi milik
    user, lalu tanya. Jangan membangun sebelum user memilih.
 4. Data fakta (harga, alamat, spesifikasi, kontak) di `src/projects/<slug>/config.ts`. Angka yang belum
    pasti ditandai dan ditanyakan, tidak dikarang.
@@ -26,7 +26,7 @@ Referensi ─────► Analisis ─► Animasi Remotion ─► Render (MP4
 - Banyak foto/klip jadi satu recap → skill `recap-footage`.
 - Stok pihak ketiga: hanya yang disetujui user; cek isi klip dari beberapa frame, bukan dari metadata.
 
-## D. Referensi → skill `reference-analysis`. E. Animasi → skill `motion-build`. F. Render → skill `render-export`.
+## D. Referensi → skill `reference-analysis`. E. Animasi → skill `motion-build`; 3D → `explainer-3d`. F. Render → skill `render-export`.
 
 ## G. Komposisi akhir
 

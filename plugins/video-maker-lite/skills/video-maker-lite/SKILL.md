@@ -100,6 +100,7 @@ Lalu tempel ringkasan produksi dari langkah 7 ke Claude Code.
 
 - Render di Claude chat butuh code execution dan akses npm; waktu dan file dibatasi (30 MB per file). Bila gagal,
   katakan alasannya dan tawarkan animatic HTML + ringkasan produksi.
-- Claude chat tidak bisa memanggil ElevenLabs atau membuka CapCut dari sini.
+- Claude chat tidak bisa memanggil ElevenLabs, membuka CapCut, atau membuat 3D dengan Blender dari sini. Video miniatur 3D
+  butuh plugin `video-maker` di Claude Code.
 - Claude tidak bisa mendengar audio; penilaian VO/musik tetap di telinga user.
 - Logo resmi, foto produk, dan font berlisensi tidak bisa dibuat ulang persis: pakai placeholder.

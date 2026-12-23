@@ -26,10 +26,12 @@ CapCut, dan teks yang ditaruh di editor.
    - Karakter kartun setengah badan dari bawah: caption naik (±y 1120) supaya tidak menutup wajah yang
      bicara. Prinsipnya: caption tidak boleh menutup wajah.
    - Nomor WA/CTA di kiri/tengah, tidak pernah di kolom tombol kanan.
+   - **Rata tengah = tengah layar, x 540** (`TEXT_CENTER_X`), bukan tengah `TEXT_AREA` (x 502) yang terlihat miring ke
+     kiri. Safe zone hanya membatasi lebar: `maxCenteredWidth(y, tinggi)` = 1010 px di atas kolom tombol, 810 px di sampingnya.
 3. **Boleh keluar zona:** footage, latar, dan dekorasi tanpa info (grain, sunburst, bentuk), asal tidak ada
    teks di dalamnya.
 4. **Satu sumber angka:** konstanta di `src/lib/safe-zone.ts` (`REELS_SAFE`, `REELS_BUTTONS`, `TEXT_AREA`,
-   `safeZoneIssues()`). Jangan menulis margin sendiri di scene.
+   `TEXT_CENTER_X`, `maxCenteredWidth()`, `safeZoneIssues()`). Jangan menulis margin sendiri di scene.
 5. **Cek sebelum bilang selesai:**
    ```powershell
    npm run safezone -- --in out/<slug>/<file>.mp4 --out analysis/<slug>/safezone.png [--at 2,9,31]

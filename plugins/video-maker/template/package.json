@@ -27,6 +27,8 @@
     "grade": "node --disable-warning=ExperimentalWarning scripts/color-grade.ts",
     "footage:index": "node --disable-warning=ExperimentalWarning scripts/footage-index.ts",
     "photos:sheet": "node --disable-warning=ExperimentalWarning scripts/photo-sheet.ts",
+    "beats": "node --disable-warning=ExperimentalWarning scripts/word-beats.ts",
+    "blender": "node --disable-warning=ExperimentalWarning scripts/blender.ts",
     "edit:prep": "node --disable-warning=ExperimentalWarning scripts/edit-prep.ts",
     "safezone": "node --disable-warning=ExperimentalWarning scripts/safe-zone-check.ts",
     "qc": "node --disable-warning=ExperimentalWarning scripts/qc-video.ts",

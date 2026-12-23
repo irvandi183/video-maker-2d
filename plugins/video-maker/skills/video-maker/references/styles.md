@@ -1,7 +1,7 @@
-# Katalog style visual (S1–S7)
+# Katalog style visual (S1–S8)
 
 Kode style dipakai di brief: "pakai **S3**" atau "style 3" = Kinetic type. Gabungan boleh, sebut
-eksplisit, misalnya "S5 + teks S3". S1–S7 adalah titik awal siap pakai, **bukan batas**: user yang punya
+eksplisit, misalnya "S5 + teks S3". S1–S8 adalah titik awal siap pakai, **bukan batas**: user yang punya
 referensi sendiri memakai **REF**.
 
 **Aturan:** saat ideasi/brief, usulkan style beserta alasannya lalu **tanya dulu** kode style mana yang
@@ -19,6 +19,7 @@ user sudah menyebut kodenya atau mengirim referensi, langsung pakai itu.
 | **S5** | Isometrik | Premium, rapi, seperti ilustrasi aplikasi | Overview lokasi, alur proses, sistem, fitur produk | 9:16, 16:9 |
 | **S6** | Cutout retro | Kertas potong, playful, "patah-patah" | Explainer jenaka, hybrid dengan foto asli | 9:16 |
 | **S7** | Dark cinematic trailer | Premium, tenang, sinematik | Trailer produk/aplikasi, launching, brand profile | 16:9 |
+| **S8** | Miniatur 3D | Seperti maket hidup, bersih, jelas | Isi bangunan/ruang/toko/stan, denah, "apa saja yang didapat" | 9:16 |
 | **REF** | Referensi user | Mengikuti video, poster, moodboard, atau brand milik user | User sudah punya gaya sendiri | Bebas |
 
 ## Detail per style
@@ -98,6 +99,17 @@ user sudah menyebut kodenya atau mengirim referensi, langsung pakai itu.
 - **Kode template:** `src/components/styles/s7-cinematic/` (`BlurLine`, `BlurStack`, `BigWord`,
   `SectionLabel`, `LightField`, `Motes`, `Cursor`), theme `s7-cinematic`. Contoh: composition `CinematicDemo`.
 
+### S8: Miniatur 3D
+- **Visual:** satu model 3D bersih di latar polos, bayangan lembut, warna bahan asli. Kartu putih dengan garis tipis yang
+  mengikuti benda, disc nomor warna aksen.
+- **Font:** display font Black (judul) + Bold (keterangan).
+- **Gerak:** tanpa cut. Kamera mengitari pelan dan berpindah ber-easing, atap dan dinding depan terangkat, benda jatuh dan
+  mendarat tepat di kata VO, lalu malam turun dan lampu menyala.
+- **Musik:** ringan dan hangat, 90–110 BPM; bunyi jatuh di tiap pendaratan.
+- **Butuh:** Blender 4.2+ di komputer (skill `explainer-3d`).
+- **Kode template:** `blender/` (model, kamera, cahaya), `src/components/styles/s8-miniature/`, theme `s8-miniature`.
+  Contoh: scene `coffee_shop`, composition `Explainer3dExample`.
+
 ### REF: referensi user
 - **Sumber:** video, gambar, poster, moodboard, atau panduan brand dari user.
 - **Cara:** skill `reference-analysis` (tanya apa yang diambil → analisis → theme khusus → 2–3 still untuk disetujui).
@@ -113,4 +125,4 @@ user sudah menyebut kodenya atau mengirim referensi, langsung pakai itu.
 3. Semua style termasuk REF tetap memakai safe zone ([safe-zone.md](safe-zone.md)) dan cek `npm run safezone`
    sebelum dikirim. Narasi + backsound + SFX ([audio-mix.md](audio-mix.md)) dan caption kata per kata adalah
    default; user boleh meminta tanpa.
-4. REF yang mau dipakai lagi diberi kode berikutnya (S8, S9, ...) dan dicatat di `docs/STYLES.md` proyek.
+4. REF yang mau dipakai lagi diberi kode berikutnya (S9, S10, ...) dan dicatat di `docs/STYLES.md` proyek.

@@ -4,7 +4,7 @@ Pemeriksa video 9:16 sebelum dikirim. **FAIL = belum boleh dikirim.** Exit code 
 menggantikan cek visual: lembar safe zone selalu dilihat dengan mata.
 
 ```powershell
-npm run qc -- --in out/<slug>/<file>.mp4 [--comp <CompositionId> --props props/<p>.json] [--script "<narration.json>#<lineId>" --stt] [--report analysis/qc/<slug>]
+npm run qc -- --in out/<slug>/<file>.mp4 [--comp <CompositionId> [--props props/<p>.json]] [--script "<narration.json>#<lineId>" --stt] [--report analysis/qc/<slug>]
 ```
 
 | Flag | Fungsi |

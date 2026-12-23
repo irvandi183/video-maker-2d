@@ -8,7 +8,7 @@ description: Bangun atau ubah animasi motion graphics 2D di Remotion memakai lib
 Baca dulu (folder skill `video-maker`): `references/motion-quality.md`, `references/remotion-code.md`,
 `references/design-rules.md`, `references/styles.md` (style yang dipilih user), dan spesifikasi beat
 referensi bila ada (`docs/references/<slug>.md`). Style **REF**: warna, font, dan tempo dari
-`src/theme/<slug>.ts` (skill `reference-analysis` langkah 5), bukan dari theme S1–S7.
+`src/theme/<slug>.ts` (skill `reference-analysis` langkah 5), bukan dari theme S1–S8.
 
 ## 1. Scaffold proyek
 
@@ -36,10 +36,11 @@ Daftarkan di `src/projects/index.tsx` (`<Folder name="<slug>">` + `<Composition>
 | S3 kinetic | `src/components/styles/s3-kinetic/` (`Kin`, `Sunburst`, `SceneWhip`, `SpeedLines`, `ExtrudeText`, `Pill`, `Kicker`, `KineticCaptions`) |
 | S6 cutout | `src/components/cutout/`, `src/lib/cutout.ts` (`stepFrame`, `boil`) |
 | S7 cinematic | `src/components/styles/s7-cinematic/` (`BlurLine`, `BlurStack`, `BigWord`, `SectionLabel`, `LightField`, `Motes`, `Cursor`) |
+| S8 miniatur 3D | `src/components/styles/s8-miniature/` (`Headline`, `StepTitle`, `CalloutCard`, `MiniatureCaptions`, `EndButton`) + skill `explainer-3d` |
 | Template promo / title / caption | `src/templates/promo/`, `src/templates/overlays/` (lihat `references/templates.md`) |
 | Fungsi murni | `sec`, `progress`, `stagger`, `readHoldFrames` (timing), `ease.*`, `typedText`, `countUp`, `safeZoneIssues` |
 
-Contoh hidup: `ReelsExample` (S3 utuh dengan caption, di `src/projects/_example/reels/`), `KineticDemo` (S3), `CinematicDemo` (S7), `StyleDemo` (flat). Perilaku baru yang
+Contoh hidup: `ReelsExample` (S3 utuh dengan caption, di `src/projects/_example/reels/`), `KineticDemo` (S3), `CinematicDemo` (S7), `StyleDemo` (flat), `Explainer3dExample` (S8). Perilaku baru yang
 reusable → `src/lib` (dengan test di `tests/`) atau `src/components`.
 
 ## 3. Pola scene
